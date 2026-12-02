@@ -2,98 +2,137 @@
 
 **Speed + Python**
 
-> Python igualzinho... mas **muito mais rápido**.
+> Python syntax. Near-native performance (long-term goal).
 
-Speethon é uma linguagem de programação com **sintaxe idêntica ao Python**, mas projetada desde o início para ser extremamente rápida usando as mesmas técnicas do Java (bytecode + JIT compilation).
+Speethon is a programming language with **Python-compatible syntax**, designed from the ground up for high performance using the same techniques that make Java fast: **bytecode + aggressive JIT compilation** (inspired by HotSpot).
 
-## Status atual (v0.1.0)
+> **Current status (v0.1.0)**: Working tree-walk interpreter prototype written in Python.  
+> The real speed (JIT) is the long-term goal.
 
-✅ **Protótipo funcional** com:
+---
 
-- Lexer completo
-- Parser (recursive descent)
-- Interpreter com suporte a:
-  - Variáveis e atribuição
-  - Aritmética e comparações
-  - `if` / `elif` / `else`
-  - `while`
-  - Funções (incluindo recursão)
-  - `print`, `return`
-  - Builtins básicos (`range`, `len`, `int`, etc.)
+## Quick Start
 
-## Como rodar
+### Requirements
+- Python 3.10+
+
+### Run examples
 
 ```bash
-# Entrar na pasta do projeto
+git clone https://github.com/Nexus-Products-ofc/speethon.git
 cd speethon
 
-# Rodar um arquivo .sp
+# Run examples
 python3 src/main.py examples/hello.sp
 python3 src/main.py examples/fibo.sp
 python3 src/main.py examples/loop.sp
 
-# Ou entrar no REPL
+# Interactive REPL
 python3 src/main.py
 ```
 
-## Exemplos
-
 ### Hello World
+
 ```python
-print("Olá, mundo!")
-print("Bem-vindo ao Speethon 🚀")
+print("Hello, Speethon!")
+print("Welcome to the fast Python")
 ```
 
 ### Fibonacci
+
 ```python
 def fib(n):
     if n <= 1:
         return n
     return fib(n - 1) + fib(n - 2)
 
-print(fib(10))  # 55
+print(fib(10))   # 55
 ```
 
 ### Loop
+
 ```python
-soma = 0
+sum = 0
 i = 1
 while i <= 100:
-    soma = soma + i
+    sum = sum + i
     i = i + 1
-print(soma)  # 5050
+print(sum)       # 5050
 ```
 
-## Roadmap
+---
 
-- [x] Lexer
-- [x] Parser básico
-- [x] Interpreter
-- [x] Funções e recursão
-- [ ] Suporte a listas e dicionários
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Installation](docs/installation.md) | How to download and install |
+| [Language Guide](docs/language.md) | Syntax and features |
+| [Benchmarks](docs/benchmarks.md) | Speed tests and results |
+| [Roadmap](docs/roadmap.md) | Future plans (bytecode + JIT) |
+
+---
+
+## Features (v0.1.0)
+
+- [x] Full lexer with Python-style indentation
+- [x] Recursive descent parser
+- [x] Tree-walk interpreter
+- [x] Variables and assignment
+- [x] Arithmetic and comparison operators
+- [x] `if` / `elif` / `else`
+- [x] `while` loops
+- [x] Functions + recursion
+- [x] `print`, `return`
+- [x] Builtins: `range`, `len`, `int`, `str`, `float`, `abs`, `min`, `max`, `sum`
+- [ ] Lists and dictionaries
 - [ ] `for` loops
-- [ ] Classes / OOP básico
-- [ ] Compilação para bytecode próprio
-- [ ] **JIT compilation** (o grande objetivo - estilo HotSpot do Java)
-- [ ] Integração com bibliotecas Python (FFI)
+- [ ] Classes / OOP
+- [ ] Own bytecode VM
+- [ ] **JIT compilation** (the main goal)
 
-## A visão de longo prazo
+---
 
-O interpretador atual é um protótipo em Python (meta!). O plano real é:
+## Project Structure
 
-1. Compilar Speethon → Bytecode próprio
-2. Executar o bytecode em uma VM eficiente (escrita em C/Rust)
-3. Adicionar um **JIT agressivo** que transforma trechos "quentes" em código de máquina nativo
-4. Resultado: velocidade próxima de C, com a produtividade do Python
+```
+speethon/
+├── src/
+│   ├── lexer.py
+│   ├── parser.py
+│   ├── interpreter.py
+│   └── main.py
+├── examples/
+├── tests/
+├── docs/
+├── benchmarks/
+└── README.md
+```
 
-É exatamente o que o Java faz com o HotSpot, e o que o PyPy tenta fazer com o Python.
+---
 
-## Testes
+## Running Tests
 
 ```bash
 python3 tests/test_basic.py
 ```
 
-## Licença
+---
 
-MIT
+## Community & Forum
+
+We use **GitHub Discussions** as the official forum.
+
+🔗 [Open Discussions](https://github.com/Nexus-Products-ofc/speethon/discussions)
+
+Feel free to ask questions, share ideas, report bugs or propose features.
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE)
+
+---
+
+Made with ⚡ by people who love Python but want it to be fast.
