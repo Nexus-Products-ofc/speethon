@@ -1,87 +1,82 @@
 # Speethon 🚀
 
-**Same workflow as Python.** Different file extension (`.sp`).
+**Speed + Python** — same syntax as Python, file extension `.sp`
 
 ---
 
-## Install (once)
+## Download
 
-### Option A — From source (works now)
+### Way 1 — ZIP (available now)
 
-1. Download ZIP: https://github.com/Nexus-Products-ofc/speethon  
-   (**Code → Download ZIP**)
-2. Extract the folder
-3. Open that folder in **VS Code**
-4. Install the Speethon extension:
-   - `Ctrl+Shift+P` → **Extensions: Install from Location...**
-   - Select the folder `vscode-extension`
+1. Open: **https://github.com/Nexus-Products-ofc/speethon**
+2. Click the green button **Code**
+3. Click **Download ZIP**
+4. Extract the folder
+5. Open the folder in VS Code
 
-Done.
+Run a file:
 
-### Option B — Single `.exe` (after first Release build)
+```bash
+python src/main.py Example.sp
+```
 
-1. Download `speethon.exe` from [Releases](https://github.com/Nexus-Products-ofc/speethon/releases)
-2. Download `speethon-0.1.0.vsix` from the same page
-3. Install the extension: `Ctrl+Shift+P` → **Extensions: Install from VSIX...**
-4. Put `speethon.exe` somewhere on your PATH (optional)
+Install VS Code language support:
+
+1. `Ctrl+Shift+P`
+2. **Extensions: Install from Location...**
+3. Select the folder `vscode-extension`
+
+Then open any `.sp` file and press **F5** or the Play button.
 
 ---
 
-## Daily use (exactly like Python)
+### Way 2 — Release (.exe) — after you run the build once
 
-| Python | Speethon |
-|--------|----------|
-| Create `app.py` | Create `app.sp` |
-| Write Python code | Write the **same** code |
-| Run | Run |
+1. Open **Actions**: https://github.com/Nexus-Products-ofc/speethon/actions
+2. Click **Build and Release**
+3. Click **Run workflow** → **Run workflow**
+4. Wait until it finishes (green check)
+5. Open **Releases**: https://github.com/Nexus-Products-ofc/speethon/releases
+6. Download:
+   - `speethon.exe` (Windows)
+   - `speethon-0.1.0.vsix` (VS Code extension)
 
-### Write
+Use:
+
+```bat
+speethon.exe MeuPrograma.sp
+```
+
+Install the `.vsix` in VS Code:
+`Ctrl+Shift+P` → **Extensions: Install from VSIX...**
+
+---
+
+## Links
+
+| What | Link |
+|------|------|
+| Repository | https://github.com/Nexus-Products-ofc/speethon |
+| Download ZIP | https://github.com/Nexus-Products-ofc/speethon/archive/refs/heads/main.zip |
+| Actions (build exe) | https://github.com/Nexus-Products-ofc/speethon/actions |
+| Releases | https://github.com/Nexus-Products-ofc/speethon/releases |
+
+---
+
+## Write code (like Python)
 
 ```python
-print("Hello")
+print("Hello from Speethon!")
 
 def add(a, b):
     return a + b
 
-print(add(2, 3))
+print(add(10, 20))
 ```
 
-### Run in VS Code
-
-With a `.sp` file open:
-
-- Click the **Play** button in the editor title bar  
-  **or**
-- Press **F5**  
-  **or**
-- Press **Ctrl+Shift+R**  
-  **or**
-- Terminal:
-
-```bash
-python src/main.py app.sp
-# after Release:
-speethon.exe app.sp
-```
+Save as `hello.sp` and run.
 
 ---
-
-## That's the whole flow
-
-1. Install once  
-2. Create `.sp`  
-3. Write like Python  
-4. Press **F5** / Play  
-
-Same idea as Python. Only the extension and the runner change.
-
----
-
-## Docs
-
-- [Installation](docs/installation.md)
-- [Language](docs/language.md)
-- [How to publish .exe](docs/release.md)
 
 ## License
 
