@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Speethon",
+  "scopeName": "source.speethon",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#functions" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.speethon",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.speethon",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.speethon",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.speethon",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.speethon",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.speethon",
+          "match": "\\b(if|elif|else|while|for|def|return|and|or|not|in|import|from|class|try|except|finally|with|as|break|continue|pass|raise|yield|lambda)\\b"
+        },
+        {
+          "name": "keyword.other.speethon",
+          "match": "\\b(print|range|len|int|str|float|bool|abs|min|max|sum|type|True|False|None)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.speethon",
+          "match": "\\b(True|False|None)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "meta.function.speethon",
+          "begin": "\\b(def)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+          "beginCaptures": {
+            "1": { "name": "storage.type.function.speethon" },
+            "2": { "name": "entity.name.function.speethon" }
+          },
+          "end": "\\)",
+          "patterns": [
+            {
+              "name": "variable.parameter.speethon",
+              "match": "[A-Za-z_][A-Za-z0-9_]*"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.speethon",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.speethon",
+          "match": "(\\+|\\-|\\*|\\/|%|==|!=|<=|>=|<|>|=)"
+        }
+      ]
+    }
+  }
+}
