@@ -7,14 +7,18 @@ print("This looks exactly like Python")
 # Variables
 name = "Speethon"
 version = 0.1
-print("Language:", name)
-print("Version:", version)
+print("Language:")
+print(name)
+print("Version:")
+print(version)
 
 # Math
 a = 15
 b = 7
-print("Sum:", a + b)
-print("Multiplication:", a * b)
+print("Sum:")
+print(a + b)
+print("Multiplication:")
+print(a * b)
 
 # If / Else
 if a > b:
@@ -41,4 +45,5 @@ def factorial(n):
         return 1
     return n * factorial(n - 1)
 
-print("5! =", factorial(5))
+print("5! =")
+print(factorial(5))
