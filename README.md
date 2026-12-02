@@ -2,34 +2,46 @@
 
 **Speed + Python**
 
-> Write code **exactly like Python**. Future goal: much faster.
-
-Speethon uses the same syntax as Python. You just create a `.sp` file and write normal Python code.
+> Write code **exactly like Python**. One command to run. VS Code recognizes the language.
 
 ---
 
-## Get Started in 1 minute (like Python)
+## Quick Start
 
 ### 1. Download
 
-Go to the repository and click **Code → Download ZIP**:  
-https://github.com/Nexus-Products-ofc/speethon
+https://github.com/Nexus-Products-ofc/speethon  
+→ **Code → Download ZIP** → Extract
 
-Extract the folder anywhere.
+### 2. Run (one command)
 
-### 2. Open in VS Code
+```bash
+# Linux / macOS
+./bin/speethon Example.sp
 
-1. Open **VS Code**
-2. **File → Open Folder** → select the `speethon` folder
-3. Create a new file called `Example.sp` (or open the one that already exists)
+# Windows
+bin\speethon.bat Example.sp
 
-### 3. Write code (exactly like Python)
+# Or simply:
+python src/main.py Example.sp
+```
+
+### 3. VS Code recognizes `.sp`
+
+1. Open VS Code
+2. `Ctrl+Shift+P` → **Extensions: Install from Location...**
+3. Select the folder `vscode-extension`
+
+Now every `.sp` file has Speethon syntax highlighting.
+
+---
+
+## Write code like Python
+
+Create `hello.sp`:
 
 ```python
 print("Hello from Speethon!")
-
-name = "Speethon"
-print("Language:", name)
 
 def add(a, b):
     return a + b
@@ -37,69 +49,36 @@ def add(a, b):
 print(add(10, 20))
 ```
 
-### 4. Run it
-
-Open the terminal in VS Code (`Ctrl + `` `) and type:
+Run:
 
 ```bash
-python3 src/main.py Example.sp
-```
-
-(Windows: use `python` instead of `python3`)
-
-That's it. Same feeling as Python.
-
----
-
-## More examples
-
-```bash
-python3 src/main.py examples/hello.sp
-python3 src/main.py examples/fibo.sp
-python3 src/main.py examples/loop.sp
-```
-
-Interactive mode (REPL):
-
-```bash
-python3 src/main.py
+speethon hello.sp
 ```
 
 ---
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| [Installation & VS Code Guide](docs/installation.md) | Full download + VS Code steps |
-| [Language Guide](docs/language.md) | What is supported |
-| [Benchmarks](docs/benchmarks.md) | Speed tests |
-| [Roadmap](docs/roadmap.md) | Future (bytecode + JIT) |
+- [Installation](docs/installation.md) — full guide
+- [Language Guide](docs/language.md)
+- [Benchmarks](docs/benchmarks.md)
+- [Roadmap](docs/roadmap.md)
 
 ---
 
-## Current Status (v0.1.0)
+## Status (v0.1.0)
 
-Working prototype with:
-
-- Variables, arithmetic, comparisons
+Working prototype:
+- Variables, math, comparisons
 - `if` / `elif` / `else`
-- `while` loops
+- `while`
 - Functions + recursion
-- `print` and basic builtins
+- Basic builtins
 
-Still missing (coming later): lists, `for` loops, classes, real JIT speed.
-
----
-
-## Community
-
-Forum: [GitHub Discussions](https://github.com/Nexus-Products-ofc/speethon/discussions)
+Coming later: lists, `for`, classes, real JIT speed.
 
 ---
 
 ## License
 
 MIT
-
-Made with ⚡ for people who love Python syntax.
