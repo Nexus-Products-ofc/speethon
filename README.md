@@ -2,48 +2,98 @@
 
 **Speed + Python**
 
-> Python, but **100x faster**.
+> Python igualzinho... mas **muito mais rápido**.
 
-Speethon is a programming language designed to be **100% compatible with Python syntax**, while delivering near-native performance by using the same strategy that makes Java fast: high-performance **Just-In-Time (JIT) compilation**.
+Speethon é uma linguagem de programação com **sintaxe idêntica ao Python**, mas projetada desde o início para ser extremamente rápida usando as mesmas técnicas do Java (bytecode + JIT compilation).
 
-## The Idea
+## Status atual (v0.1.0)
 
-Traditional Python is interpreted and therefore relatively slow.  
-Java, on the other hand, compiles to bytecode and then uses a sophisticated JIT (HotSpot) that turns hot code into native machine code at runtime.
+✅ **Protótipo funcional** com:
 
-**Speethon does exactly the same:**
+- Lexer completo
+- Parser (recursive descent)
+- Interpreter com suporte a:
+  - Variáveis e atribuição
+  - Aritmética e comparações
+  - `if` / `elif` / `else`
+  - `while`
+  - Funções (incluindo recursão)
+  - `print`, `return`
+  - Builtins básicos (`range`, `len`, `int`, etc.)
 
-1. You write code that is **identical to Python**
-2. Speethon compiles it to an intermediate bytecode
-3. An aggressive JIT (inspired by Java's HotSpot) transforms frequently executed parts into highly optimized machine code
-4. Result: performance close to C/C++/Rust, with Python's productivity
+## Como rodar
 
-## Goals
+```bash
+# Entrar na pasta do projeto
+cd speethon
 
-- **100% compatible** syntax with Python 3
-- Up to **100x faster** performance on compute-intensive code
-- Optional typing (like Python) + static typing when you want maximum speed
-- Interoperability with existing Python libraries (future)
-- Modern runtime with a low-latency garbage collector
+# Rodar um arquivo .sp
+python3 src/main.py examples/hello.sp
+python3 src/main.py examples/fibo.sp
+python3 src/main.py examples/loop.sp
 
-## Project Status
+# Ou entrar no REPL
+python3 src/main.py
+```
 
-🚧 **Concept / Design phase**
+## Exemplos
 
-This repository is the starting point. Coming soon:
+### Hello World
+```python
+print("Olá, mundo!")
+print("Bem-vindo ao Speethon 🚀")
+```
 
-- [ ] Language specification
-- [ ] Bytecode design
-- [ ] JIT prototype
-- [ ] Front-end compiler
-- [ ] Runtime
+### Fibonacci
+```python
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
 
-## Why "Speethon"?
+print(fib(10))  # 55
+```
 
-**Speed** + **Python** = **Speethon**
+### Loop
+```python
+soma = 0
+i = 1
+while i <= 100:
+    soma = soma + i
+    i = i + 1
+print(soma)  # 5050
+```
 
-Simple, direct, and exactly what we want: Python with the speed it always deserved.
+## Roadmap
 
----
+- [x] Lexer
+- [x] Parser básico
+- [x] Interpreter
+- [x] Funções e recursão
+- [ ] Suporte a listas e dicionários
+- [ ] `for` loops
+- [ ] Classes / OOP básico
+- [ ] Compilação para bytecode próprio
+- [ ] **JIT compilation** (o grande objetivo - estilo HotSpot do Java)
+- [ ] Integração com bibliotecas Python (FFI)
 
-Made with ⚡ by people who love Python but suffer from its slowness.
+## A visão de longo prazo
+
+O interpretador atual é um protótipo em Python (meta!). O plano real é:
+
+1. Compilar Speethon → Bytecode próprio
+2. Executar o bytecode em uma VM eficiente (escrita em C/Rust)
+3. Adicionar um **JIT agressivo** que transforma trechos "quentes" em código de máquina nativo
+4. Resultado: velocidade próxima de C, com a produtividade do Python
+
+É exatamente o que o Java faz com o HotSpot, e o que o PyPy tenta fazer com o Python.
+
+## Testes
+
+```bash
+python3 tests/test_basic.py
+```
+
+## Licença
+
+MIT
