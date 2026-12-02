@@ -1,7 +1,7 @@
 {
   "name": "speethon",
   "displayName": "Speethon",
-  "description": "Language support for Speethon (.sp) - Python-like syntax",
+  "description": "Language support for Speethon (.sp) — Python-like syntax with highlighting and indentation",
   "version": "0.1.0",
   "publisher": "nexus-products",
   "engines": {
@@ -10,6 +10,20 @@
   "categories": [
     "Programming Languages"
   ],
+  "keywords": [
+    "speethon",
+    "python",
+    ".sp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nexus-Products-ofc/speethon.git"
+  },
+  "homepage": "https://github.com/Nexus-Products-ofc/speethon",
+  "bugs": {
+    "url": "https://github.com/Nexus-Products-ofc/speethon/issues"
+  },
+  "license": "MIT",
   "contributes": {
     "languages": [
       {
