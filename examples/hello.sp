@@ -1,11 +1,11 @@
-print("Olá, mundo!")
-print("Bem-vindo ao Speethon 🚀")
+print("Hello, world!")
+print("Welcome to Speethon 🚀")
 
-nome = "Speethon"
-print("Linguagem:")
-print(nome)
+name = "Speethon"
+print("Language:")
+print(name)
 
 a = 10
 b = 20
-print("Soma:")
+print("Sum:")
 print(a + b)
