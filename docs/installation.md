@@ -1,95 +1,145 @@
-# Installation Guide
+# Installation & Usage Guide
 
-## Requirements
-
-- **Python 3.10 or higher**
-- Git (optional, for cloning)
-
-Speethon currently runs on top of Python (the interpreter is written in Python). No extra dependencies are required.
+Speethon is designed to feel exactly like Python.
 
 ---
 
-## Option 1 — Clone with Git (recommended)
+## 1. Download Speethon
+
+### Option A — Download ZIP (easiest)
+
+1. Open: [https://github.com/Nexus-Products-ofc/speethon](https://github.com/Nexus-Products-ofc/speethon)
+2. Click the green **Code** button
+3. Click **Download ZIP**
+4. Extract the ZIP anywhere you want (example: `Documents/speethon`)
+
+### Option B — Git
 
 ```bash
 git clone https://github.com/Nexus-Products-ofc/speethon.git
 cd speethon
 ```
 
-## Option 2 — Download ZIP
+---
 
-1. Go to: https://github.com/Nexus-Products-ofc/speethon
-2. Click the green **Code** button → **Download ZIP**
-3. Extract the ZIP file
-4. Open a terminal inside the extracted folder
+## 2. Requirements
+
+You only need **Python 3.10+** installed.
+
+- Windows: https://www.python.org/downloads/
+- macOS / Linux: usually already installed, or use your package manager
+
+Check if Python is installed:
+
+```bash
+python3 --version
+# or on Windows:
+python --version
+```
 
 ---
 
-## Verify Installation
+## 3. Open in VS Code (recommended)
+
+1. Open **Visual Studio Code**
+2. Click **File → Open Folder**
+3. Select the `speethon` folder you downloaded
+4. Create a new file: `Example.sp` (or open the existing one)
+
+### Write code exactly like Python
+
+```python
+print("Hello from Speethon!")
+
+name = "Speethon"
+print("Language:", name)
+
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
+```
+
+### How to run inside VS Code
+
+1. Open the Terminal in VS Code (`Ctrl + `` ` or View → Terminal)
+2. Run:
 
 ```bash
-python3 src/main.py examples/hello.sp
+python3 src/main.py Example.sp
 ```
 
-You should see something like:
+Or on Windows:
+
+```bash
+python src/main.py Example.sp
+```
+
+---
+
+## 4. Quick Test
+
+After downloading, run this:
+
+```bash
+python3 src/main.py Example.sp
+```
+
+You should see output like:
 
 ```
-Hello, Speethon!
-Welcome to the fast Python
+Hello from Speethon!
+This looks exactly like Python
+Language: Speethon
 ...
-[Speethon] Execution time: 0.00XXXX s
 ```
 
 ---
 
-## Running Speethon
+## 5. Interactive Mode (REPL)
 
-### Run a file
-
-```bash
-python3 src/main.py path/to/your_script.sp
-```
-
-### Interactive mode (REPL)
+Just like Python:
 
 ```bash
 python3 src/main.py
-# or
-python3 src/main.py -i
 ```
 
-Type Speethon code and press Enter. Type `exit` or `quit` to leave.
+Then type code:
 
----
-
-## Optional: Add to PATH (Linux / macOS)
-
-Create a simple wrapper:
-
-```bash
-echo '#!/bin/bash
-python3 /full/path/to/speethon/src/main.py "$@"' > ~/bin/speethon
-chmod +x ~/bin/speethon
 ```
-
-Then you can run:
-
-```bash
-speethon examples/hello.sp
-speethon
+speethon> print("Hello")
+Hello
+speethon> x = 10
+speethon> print(x * 2)
+20
+speethon> exit
 ```
 
 ---
 
-## Troubleshooting
+## Tips for VS Code
 
-| Problem | Solution |
-|---------|----------|
-| `python3: command not found` | Install Python 3 from python.org or your package manager |
-| `ModuleNotFoundError` | Make sure you are running from the project root or that `src/` is in the path |
-| Indentation errors | Speethon uses Python-style indentation (spaces recommended) |
+- Install the official **Python** extension (by Microsoft) — it helps with syntax highlighting even on `.sp` files.
+- You can associate `.sp` files with Python syntax:
+  1. Open a `.sp` file
+  2. Click the language mode in the bottom right (it may say "Plain Text")
+  3. Select **Python**
+
+This way your Speethon code gets full Python coloring and basic IntelliSense.
 
 ---
 
-Need help? Open a discussion:  
-https://github.com/Nexus-Products-ofc/speethon/discussions
+## Summary (like Python)
+
+| Step | Python | Speethon |
+|------|--------|----------|
+| Download | python.org | GitHub (this repo) |
+| File extension | `.py` | `.sp` |
+| Write code | normal Python | **exactly the same** |
+| Run | `python file.py` | `python3 src/main.py file.sp` |
+| Editor | VS Code / any | VS Code / any |
+
+---
+
+Need help?  
+Open a discussion: https://github.com/Nexus-Products-ofc/speethon/discussions
