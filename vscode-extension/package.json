@@ -1,0 +1,35 @@
+{
+  "name": "speethon",
+  "displayName": "Speethon",
+  "description": "Language support for Speethon (.sp) - Python-like syntax",
+  "version": "0.1.0",
+  "publisher": "nexus-products",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "speethon",
+        "aliases": [
+          "Speethon",
+          "speethon"
+        ],
+        "extensions": [
+          ".sp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "speethon",
+        "scopeName": "source.speethon",
+        "path": "./syntaxes/speethon.tmLanguage.json"
+      }
+    ]
+  }
+}
