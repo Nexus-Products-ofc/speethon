@@ -1,107 +1,87 @@
 # Speethon 🚀
 
-**Speed + Python**
-
-Write code **exactly like Python**. Download the `.exe` and run. VS Code recognizes `.sp` files.
+**Same workflow as Python.** Different file extension (`.sp`).
 
 ---
 
-## Download (ready to use)
+## Install (once)
 
-Go to **Releases**:
+### Option A — From source (works now)
 
-🔗 https://github.com/Nexus-Products-ofc/speethon/releases
+1. Download ZIP: https://github.com/Nexus-Products-ofc/speethon  
+   (**Code → Download ZIP**)
+2. Extract the folder
+3. Open that folder in **VS Code**
+4. Install the Speethon extension:
+   - `Ctrl+Shift+P` → **Extensions: Install from Location...**
+   - Select the folder `vscode-extension`
 
-There you will find:
+Done.
 
-| File | What it is |
-|------|------------|
-| `speethon.exe` | Windows — just download and run |
-| `speethon` | Linux binary |
-| `speethon-0.1.0.vsix` | VS Code language extension |
+### Option B — Single `.exe` (after first Release build)
 
-### Windows
-
-1. Download `speethon.exe`
-2. Put it in any folder (or add to PATH)
-3. Open terminal:
-
-```bat
-speethon.exe MeuPrograma.sp
-```
-
-### VS Code extension
-
-1. Download `speethon-0.1.0.vsix`
-2. VS Code → `Ctrl+Shift+P` → **Extensions: Install from VSIX...**
-3. Select the file
-
-After that, `.sp` files get Speethon syntax highlighting.
-
-> **Note:** The first official release is created when you push a tag (see below). Until then, use the source version.
+1. Download `speethon.exe` from [Releases](https://github.com/Nexus-Products-ofc/speethon/releases)
+2. Download `speethon-0.1.0.vsix` from the same page
+3. Install the extension: `Ctrl+Shift+P` → **Extensions: Install from VSIX...**
+4. Put `speethon.exe` somewhere on your PATH (optional)
 
 ---
 
-## Create the release (generate .exe + .vsix)
+## Daily use (exactly like Python)
 
-In the repo, run (GitHub Actions builds everything):
+| Python | Speethon |
+|--------|----------|
+| Create `app.py` | Create `app.sp` |
+| Write Python code | Write the **same** code |
+| Run | Run |
 
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-Then open **Actions** on GitHub, wait for the build, and the files appear under **Releases**.
-
----
-
-## Use from source (without .exe)
-
-```bash
-git clone https://github.com/Nexus-Products-ofc/speethon.git
-cd speethon
-python src/main.py Example.sp
-```
-
-Or:
-
-```bash
-./bin/speethon Example.sp
-```
-
----
-
-## Write code like Python
+### Write
 
 ```python
-print("Hello from Speethon!")
+print("Hello")
 
 def add(a, b):
     return a + b
 
-print(add(10, 20))
+print(add(2, 3))
 ```
 
-Save as `hello.sp` and run with `speethon.exe hello.sp`.
+### Run in VS Code
+
+With a `.sp` file open:
+
+- Click the **Play** button in the editor title bar  
+  **or**
+- Press **F5**  
+  **or**
+- Press **Ctrl+Shift+R**  
+  **or**
+- Terminal:
+
+```bash
+python src/main.py app.sp
+# after Release:
+speethon.exe app.sp
+```
+
+---
+
+## That's the whole flow
+
+1. Install once  
+2. Create `.sp`  
+3. Write like Python  
+4. Press **F5** / Play  
+
+Same idea as Python. Only the extension and the runner change.
 
 ---
 
 ## Docs
 
 - [Installation](docs/installation.md)
-- [Language Guide](docs/language.md)
-- [Benchmarks](docs/benchmarks.md)
-- [Roadmap](docs/roadmap.md)
-
----
-
-## Status (v0.1.0)
-
-Working prototype: variables, math, `if`/`else`, `while`, functions, recursion.
-
-Coming later: lists, `for`, classes, real JIT speed.
-
----
+- [Language](docs/language.md)
+- [How to publish .exe](docs/release.md)
 
 ## License
 
