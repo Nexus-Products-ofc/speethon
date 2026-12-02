@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Speethon launcher - use like: speethon file.sp"""
+import sys
+import os
+from pathlib import Path
+
+# Find the project root (parent of bin/)
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+sys.path.insert(0, str(SRC))
+
+from main import main
+
+if __name__ == "__main__":
+    main()
