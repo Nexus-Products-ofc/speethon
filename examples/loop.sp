@@ -1,15 +1,15 @@
-# Contagem e soma
+# Counting and summing
 
-print("Contando de 1 a 10:")
+print("Counting from 1 to 10:")
 i = 1
 while i <= 10:
     print(i)
     i = i + 1
 
-print("Soma de 1 a 100:")
-soma = 0
+print("Sum from 1 to 100:")
+sum = 0
 i = 1
 while i <= 100:
-    soma = soma + i
+    sum = sum + i
     i = i + 1
-print(soma)
+print(sum)
