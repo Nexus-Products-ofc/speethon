@@ -1,7 +1,7 @@
 {
   "name": "speethon",
   "displayName": "Speethon",
-  "description": "Language support for Speethon (.sp) — Python-like syntax with highlighting and indentation",
+  "description": "Speethon language support — write like Python, run with one click",
   "version": "0.1.0",
   "publisher": "nexus-products",
   "engines": {
@@ -15,26 +15,23 @@
     "python",
     ".sp"
   ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:speethon",
+    "onCommand:speethon.runFile"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/Nexus-Products-ofc/speethon.git"
   },
   "homepage": "https://github.com/Nexus-Products-ofc/speethon",
-  "bugs": {
-    "url": "https://github.com/Nexus-Products-ofc/speethon/issues"
-  },
   "license": "MIT",
   "contributes": {
     "languages": [
       {
         "id": "speethon",
-        "aliases": [
-          "Speethon",
-          "speethon"
-        ],
-        "extensions": [
-          ".sp"
-        ],
+        "aliases": ["Speethon", "speethon"],
+        "extensions": [".sp"],
         "configuration": "./language-configuration.json"
       }
     ],
@@ -44,6 +41,42 @@
         "scopeName": "source.speethon",
         "path": "./syntaxes/speethon.tmLanguage.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "speethon.runFile",
+        "title": "Speethon: Run File",
+        "icon": "$(play)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "speethon.runFile",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "resourceExtname == .sp"
+      },
+      {
+        "command": "speethon.runFile",
+        "key": "f5",
+        "when": "resourceExtname == .sp && !inDebugMode"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "speethon.runFile",
+          "when": "resourceExtname == .sp",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "speethon.runFile",
+          "when": "resourceExtname == .sp",
+          "group": "navigation"
+        }
+      ]
+    }
   }
 }
